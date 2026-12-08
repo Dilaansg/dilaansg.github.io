@@ -145,19 +145,32 @@
 
   function setCaption() {
     if (!caption) return;
-    if (morph > 0.98) caption.textContent = "solved · unknot · 0 crossings";
+    if (morph > 0.98) caption.textContent = "solved · unknot · (yes, the strands cheated)";
     else if (morph < 0.02) caption.textContent = "problem · trefoil knot · 3 crossings";
     else caption.textContent = "working on it…";
   }
 
-  function tick() {
-    if (!dragging) yaw += idleSpin;
-    const speed = 0.018;
+  let visible = true, last = 0, running = false;
+  const status = document.querySelector("[data-knot-status]");
+  let announced = 0;
+  function tick(now = performance.now()) {
+    running = true;
+    const k = last ? Math.min(3, (now - last) / 16.67) : 1;
+    last = now;
+    if (!visible && !reduceMotion) { running = false; last = 0; return; }
+    if (!dragging) yaw += idleSpin * k;
+    const speed = 0.018 * k;
     if (morph < morphTarget) morph = Math.min(morphTarget, morph + speed);
     else if (morph > morphTarget) morph = Math.max(morphTarget, morph - speed);
     frame();
     setCaption();
+    const settled = morph === morphTarget ? morphTarget : -1;
+    if (status && settled !== -1 && settled !== announced) {
+      announced = settled;
+      status.textContent = settled ? "Solved: the knot is now a plain ring." : "Tangled again: a trefoil knot.";
+    }
     if (!reduceMotion) requestAnimationFrame(tick);
+    else running = false;
   }
 
   function solve() {
@@ -171,6 +184,7 @@
   }
 
   stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -187,6 +201,13 @@
   const release = () => (dragging = false);
   stage.addEventListener("pointerup", release);
   stage.addEventListener("pointercancel", release);
+  stage.addEventListener("lostpointercapture", release);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !running && !reduceMotion) requestAnimationFrame(tick);
+    }).observe(stage);
+  }
   if (button) button.addEventListener("click", solve);
 
   let resizeTimer;

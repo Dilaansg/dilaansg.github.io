@@ -22,6 +22,9 @@
       const saved = localStorage.getItem("theme");
       if (saved) document.documentElement.dataset.theme = saved;
     } catch (_) {}
+    try {
+      document.documentElement.classList.add("js");
+    } catch (_) {}
   </script>
 </head>
 <body>
@@ -46,15 +49,15 @@
       <div class="hero-copy">
         <p class="who">Dilan Osorio · Systems Engineering · Universidad de los Andes</p>
         <h1 id="hero-title">Give me a <em>hard</em> problem.</h1>
-        <p class="lede">I build software and hardware for problems that don't come with instructions: weird constraints, old machines, real people waiting on the other side.</p>
+        <p class="lede">I build software and hardware around awkward limits: a 2011 PC, no internet, a user who can't look at a screen.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" data-knot-solve>Solve it</button>
           <a class="btn btn-ghost" href="#work">See the case files</a>
         </div>
       </div>
-      <div class="knot-stage" data-knot role="img" aria-label="A trefoil knot drawn in ASCII characters. Press Solve it and it untangles into a plain ring. Drag to rotate.">
+      <div class="knot-stage" data-knot aria-hidden="true">
         <pre aria-hidden="true"></pre>
-        <span class="knot-caption" data-knot-caption>problem · trefoil knot · 3 crossings</span>
+        <span class="knot-caption" data-knot-caption aria-hidden="true">problem · trefoil knot · 3 crossings</span><span class="sr-only" role="status" data-knot-status>A trefoil knot drawn in ASCII characters. Press Solve it to untangle it.</span>
       </div>
     </section>
 
@@ -63,7 +66,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Case files</p>
         <h2 id="work-title">Problems I've taken on</h2>
-        <p>Each one started with a constraint that made the obvious solution useless. That's usually where it gets interesting.</p>
+        <p>In each one, a constraint ruled out the obvious solution.</p>
       </div>
 
       <div class="cases">
@@ -73,11 +76,11 @@
             <span class="badge gold">Gold medal · Infomatrix South America 2025</span>
           </div>
           <h3>ACPI: a crossing assistant for blind pedestrians</h3>
-          <p class="hook">Most crosswalks in Bogotá give no signal a blind person can trust. Knowing the light is red for cars isn't enough. You also need to know you're facing the right way.</p>
+          <p class="hook">A blind pedestrian often has no crossing signal they can trust. Knowing cars have a red light isn't enough. You also need to know you're facing the right way.</p>
           <dl>
-            <div><dt>Problem</dt><dd>Audible crossing signals are rare, and a "go" signal is dangerous if you're angled toward traffic. The user can't look at a screen, and the phone lives in a pocket.</dd></div>
-            <div><dt>Constraint</dt><dd>Low-cost hardware that can be bolted onto existing traffic lights, near-zero latency, and an app that keeps working with the phone locked.</dd></div>
-            <div><dt>What I built</dt><dd>An ESP32 on the light broadcasts its state <em>and the crosswalk's angle</em> over ESP-NOW. A wrist ESP32 relays it over BLE to an Android service that compares it with a filtered compass heading. The bracelet vibrates only when the light is safe <em>and</em> you're aligned.</dd></div>
+            <div><dt>Problem</dt><dd>A "go" signal is dangerous if you're angled toward traffic. The user can't look at a screen, and the phone lives in a pocket.</dd></div>
+            <div><dt>Constraint</dt><dd>Low-cost hardware for the traffic light, and an app that keeps working with the phone locked.</dd></div>
+            <div><dt>What we built · team of 3</dt><dd>An ESP32 on the light broadcasts its state <em>and the crosswalk's angle</em> over ESP-NOW. A wrist ESP32 relays it over BLE to an Android service that compares it with a filtered compass heading. The bracelet vibrates only when the light is safe <em>and</em> you're aligned.</dd></div>
           </dl>
           <div class="case-foot">
             <span class="stack">ESP32 · ESP-NOW · BLE · Kotlin/Java · Firebase · Telegram API</span>
@@ -88,11 +91,11 @@
         <article class="case reveal">
           <div class="case-meta"><span class="num">CASE 02</span><span>C++17 · Computer vision · Legacy hardware</span></div>
           <h3>A vision app that runs on a 2011 PC</h3>
-          <p class="hook">A shop needed document scanning, cleanup and exact 1:1 printing, on the computers it already owns.</p>
+          <p class="hook">A neighborhood stationery shop gets customers' documents as WhatsApp photos and has to print them clean and at exact 1:1 scale, on the computers it already owns.</p>
           <dl>
-            <div><dt>Constraint</dt><dd>Windows 7 on a 2nd-gen i5 with no AVX2, plus a backup laptop with no AVX at all. Modern vision and ML builds simply crash there.</dd></div>
+            <div><dt>Constraint</dt><dd>Windows 7 on a 2nd-gen i5 with no AVX2, plus a second PC with no AVX at all. Modern vision and ML builds simply crash there.</dd></div>
             <div><dt>What I built</dt><dd>A native C++17 / Qt 5.15 rewrite: homography and document enhancement written without OpenCV, a lazy-loaded ncnn detector, and CI that fails the build if a single AVX instruction or Windows 8+ import sneaks in.</dd></div>
-            <div><dt>Measured</dt><dd>22 MB portable build · A4 at 300 DPI enhanced in 305 ms · 30-page PDF export at 36 MiB peak RAM · detector IoU 0.93 with 0 false positives.</dd></div>
+            <div><dt>Measured</dt><dd>22 MB portable build · A4 at 300 DPI enhanced in 305 ms · 30-page PDF export at 36 MiB peak RAM · document detector 19/24 correct on test photos, mean IoU 0.93, 0 false positives.</dd></div>
           </dl>
           <div class="case-foot">
             <span class="stack">C++17 · Qt 5.15 · ncnn · SQLite · CMake · GitHub Actions</span>
@@ -102,11 +105,11 @@
 
         <article class="case reveal">
           <div class="case-meta"><span class="num">CASE 03</span><span>Computer vision · Education</span></div>
-          <h3>GESTO: learn Colombian Sign Language with a webcam</h3>
-          <p class="hook">There are very few interactive ways to practice LSC, and the people who need them most often don't have fast internet or powerful machines.</p>
+          <h3>GESTO: practice the Colombian Sign Language alphabet with a webcam</h3>
+          <p class="hook">Practicing LSC alone gives you no feedback on whether your hand is right.</p>
           <dl>
             <div><dt>Constraint</dt><dd>Real-time feedback on an ordinary laptop, fully offline, installable by someone who has never opened a terminal.</dd></div>
-            <div><dt>What I built</dt><dd>MediaPipe hand landmarks feed a lightweight Random Forest instead of a heavy deep model. Learning path, two games ("identify the sign" and "make the sign"), and a free translator mode, all shipped as one .exe.</dd></div>
+            <div><dt>What we built · team of 5</dt><dd>MediaPipe hand landmarks feed a lightweight Random Forest instead of a heavy deep model, recognizing 21 static letters. Learning path, two games ("identify the sign" and "make the sign"), and a free translator mode, all shipped as one .exe.</dd></div>
           </dl>
           <div class="case-foot">
             <span class="stack">Python · MediaPipe · scikit-learn · OpenCV</span>
@@ -114,13 +117,28 @@
           </div>
         </article>
 
+        <article class="case wide reveal">
+          <div class="case-meta"><span class="num">CASE 04</span><span>Entity resolution · Retail · Rust</span></div>
+          <h3>Farmadil: inventory that learns, for a neighborhood drugstore</h3>
+          <p class="hook">Supplier invoices arrive as XML, Excel or CSV, each naming the same medicine differently, and every product must be tied to its sanitary registration in a catalog of about 159,000 records.</p>
+          <dl>
+            <div><dt>Problem</dt><dd>Typing invoices into inventory by hand is slow and error-prone. Matching a messy line like "ACETAMIN 500MG X10 TAB" to the right product and registration is an entity-resolution problem, not data entry.</dd></div>
+            <div><dt>What I built</dt><dd>A matcher that scores name, active ingredient and holder, then shows a cashier the top three candidates. Once a match is confirmed it's remembered, and a weaker match can never overwrite it. The regulatory catalog lives in a separate read-only database, so a re-import can't corrupt live data.</dd></div>
+            <div><dt>Then the hardware</dt><dd>The checkout PC's GPU only supports OpenGL 2.1, so the desktop version is a Rust app on a software renderer, with an offline-first design and a small companion service for sync and backups.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">Python · FastAPI · PostgreSQL · HTMX · Rust · iced · SQLite FTS5</span>
+            <span class="stack">Private repo · 106 tests green · walkthrough on request</span>
+          </div>
+        </article>
+
         <article class="case reveal">
-          <div class="case-meta"><span class="num">CASE 04</span><span>NLP · Browser extension · Privacy</span></div>
+          <div class="case-meta"><span class="num">CASE 05</span><span>NLP · Browser extension · Privacy</span></div>
           <h3>Prompt Enhancer: better prompts, zero data leaving the browser</h3>
           <p class="hook">People write vague prompts, then burn compute retrying them. Most "prompt helpers" fix this by sending your text to yet another server.</p>
           <dl>
-            <div><dt>Constraint</dt><dd>Must run inside a Chrome extension, offline, on ChatGPT, Claude and Gemini, in 95+ languages.</dd></div>
-            <div><dt>What I built</dt><dd>A three-layer local pipeline on ONNX Runtime: semantic classification, adaptive follow-up questions, then a structured prompt. All of it runs in the browser, side by side with the original.</dd></div>
+            <div><dt>Constraint</dt><dd>Must run inside a Chrome extension, offline, on ChatGPT, Claude and Gemini, in 90+ languages.</dd></div>
+            <div><dt>What I built</dt><dd>A three-layer local pipeline on ONNX Runtime: semantic classification, adaptive follow-up questions, then a structured prompt, shown side by side with your original. All of it runs in the browser.</dd></div>
           </dl>
           <div class="case-foot">
             <span class="stack">TypeScript · Chrome MV3 · ONNX Runtime · embeddings</span>
@@ -129,12 +147,12 @@
         </article>
 
         <article class="case reveal">
-          <div class="case-meta"><span class="num">CASE 05</span><span>Search · Constraint solving</span></div>
+          <div class="case-meta"><span class="num">CASE 06</span><span>Search · Constraint solving</span></div>
           <h3>Schedule Maker for Uniandes</h3>
-          <p class="hook">Every semester thousands of students hand-shuffle course sections in a spreadsheet, hoping nothing overlaps.</p>
+          <p class="hook">Every semester, Uniandes students cross-check section combinations by hand, hoping nothing overlaps.</p>
           <dl>
             <div><dt>Constraint</dt><dd>Corequisites, elective groups ("pick N of M"), professors to avoid and free days. The combinations explode fast.</dd></div>
-            <div><dt>What I built</dt><dd>A generator that pulls the live course catalog and collapses sections with identical timetables into one node, which shrinks the search space dramatically. It then ranks full schedules by your own weights and exports a browsable calendar.</dd></div>
+            <div><dt>What I built</dt><dd>A generator that pulls the live course catalog and collapses sections with identical timetables into one node, which makes the search much faster. It then ranks full schedules by your own weights and exports a browsable calendar.</dd></div>
           </dl>
           <div class="case-foot">
             <span class="stack">Python · public API · combinatorial search</span>
@@ -151,18 +169,18 @@
         <h2 id="field-title">Some of my best work <em>can't be shown.</em></h2>
         <p>Alongside school, I work the way a forward-deployed engineer does. I sit with a business, learn how the work actually gets done (usually by hand, usually in spreadsheets), and ship the system they end up running on.</p>
         <ul>
-          <li>Internal tools and CRMs built around real workflows, not templates</li>
+          <li>Internal tools and CRMs shaped around how the team already works</li>
           <li>Document and data pipelines that replace hours of manual work</li>
           <li>Software that fits the hardware and budget a business already has</li>
         </ul>
       </div>
-<pre class="redacted" aria-label="A redacted project record: client and details hidden under NDA."><span class="k">CLIENT  </span> <span class="bar">█████████████</span>
-<span class="k">ROLE    </span> embedded engineer
+<pre class="redacted" role="img" aria-label="A redacted project record: client and details hidden under NDA."><span class="k">CLIENT  </span> <span class="bar">█████████████</span>
+<span class="k">ROLE    </span> on-site engineer
 <span class="k">PROBLEM </span> <span class="bar">██████</span> done by hand, <span class="bar">████</span>
           times a week
 <span class="k">SHIPPED </span> <span class="bar">███</span> · <span class="bar">██████████</span> · <span class="bar">█████</span>
 <span class="k">STACK   </span> <span class="bar">████████</span> · <span class="bar">██████</span>
-<span class="k">STATUS  </span> private · under NDA
+<span class="k">STATUS  </span> private
 
 <span class="k">// happy to talk about the how,</span>
 <span class="k">// just not the who.</span></pre>
@@ -177,7 +195,7 @@
       <div class="method">
         <div class="step reveal"><h3>Go where the problem lives</h3><p>Stand at the crosswalk. Sit at the shop counter. The real requirements are never in the first message.</p></div>
         <div class="step reveal"><h3>Find the real constraint</h3><p>No AVX. No internet. No screen. Once the hard limit is named, the design usually falls out of it.</p></div>
-        <div class="step reveal"><h3>Ship the smallest thing that works</h3><p>ACPI started as a Micro:bit taped to a cane. Prototypes earn the right to become products.</p></div>
+        <div class="step reveal"><h3>Ship the smallest thing that works</h3><p>ACPI started as a Micro:bit on a cane, with no compass and no app. Those came after the idea held up.</p></div>
         <div class="step reveal"><h3>Measure, then harden</h3><p>Benchmarks, budgets and CI checks, so "it works on my machine" becomes "it works on theirs."</p></div>
       </div>
     </section>
@@ -189,10 +207,10 @@
         <h2 id="tools-title">What I reach for</h2>
       </div>
       <div class="toolbox reveal">
-        <div class="toolbox-row"><h3>Languages</h3><p>Python · C++17 · Java · Kotlin · TypeScript</p></div>
+        <div class="toolbox-row"><h3>Languages</h3><p>Python · C++17 · Rust · Java · Kotlin · TypeScript · SQL</p></div>
         <div class="toolbox-row"><h3>AI &amp; vision</h3><p>PyTorch · OpenCV · MediaPipe · ONNX Runtime · ncnn · scikit-learn</p></div>
         <div class="toolbox-row"><h3>Hardware</h3><p>ESP32 · ESP-NOW · Bluetooth LE · Micro:bit</p></div>
-        <div class="toolbox-row"><h3>Apps &amp; platforms</h3><p>Qt · Android · Chrome extensions · Next.js · FastAPI · Firebase · SQLite</p></div>
+        <div class="toolbox-row"><h3>Apps &amp; platforms</h3><p>Qt · iced · Android · Chrome extensions · Next.js · FastAPI · HTMX · PostgreSQL · SQLite · Firebase</p></div>
         <div class="toolbox-row"><h3>Engineering</h3><p>CMake · GitHub Actions · sanitizers (ASan/UBSan/TSan) · clang-tidy</p></div>
       </div>
     </section>
@@ -221,7 +239,7 @@
 
   <footer>
     <span>Bogotá, Colombia</span>
-    <span>Hand-built: no framework, no template. The knot is ~200 lines of JavaScript.</span>
+    <span>No framework, no build step. The knot is ~200 lines of JavaScript.</span>
   </footer>
 
   <script src="assets/knot.js" defer></script>
