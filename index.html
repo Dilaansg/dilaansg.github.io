@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dilan Osorio — Problem Solver</title>
+  <meta name="description" content="Dilan Osorio is a systems engineering student at Universidad de los Andes who builds software and hardware for hard, messy, real-world problems.">
+  <meta name="theme-color" content="#1a1b2e">
+  <meta property="og:title" content="Dilan Osorio — Give me a hard problem.">
+  <meta property="og:description" content="Case files: an award-winning crossing assistant for blind pedestrians, a computer-vision app rebuilt to run on 2011 hardware, offline sign-language tutoring, and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dilaansg.github.io/">
+  <meta property="og:image" content="https://dilaansg.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;750;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (_) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="topbar">
+    <a class="mark" href="#top">dilan<span>.</span>osorio</a>
+    <nav aria-label="Sections">
+      <a href="#work" class="keep">Work</a>
+      <a href="#field">Field work</a>
+      <a href="#method">How I work</a>
+      <a href="#contact" class="keep">Contact</a>
+    </nav>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="art hero" aria-labelledby="hero-title" style="margin-top:0">
+      <div class="hero-copy">
+        <p class="who">Dilan Osorio · Systems Engineering · Universidad de los Andes</p>
+        <h1 id="hero-title">Give me a <em>hard</em> problem.</h1>
+        <p class="lede">I build software and hardware for problems that don't come with instructions: weird constraints, old machines, real people waiting on the other side.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button" data-knot-solve>Solve it</button>
+          <a class="btn btn-ghost" href="#work">See the case files</a>
+        </div>
+      </div>
+      <div class="knot-stage" data-knot role="img" aria-label="A trefoil knot drawn in ASCII characters. Press Solve it and it untangles into a plain ring. Drag to rotate.">
+        <pre aria-hidden="true"></pre>
+        <span class="knot-caption" data-knot-caption>problem · trefoil knot · 3 crossings</span>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Case files</p>
+        <h2 id="work-title">Problems I've taken on</h2>
+        <p>Each one started with a constraint that made the obvious solution useless. That's usually where it gets interesting.</p>
+      </div>
+
+      <div class="cases">
+        <article class="case wide reveal">
+          <div class="case-meta">
+            <span class="num">CASE 01</span><span>Accessibility · IoT · Android</span>
+            <span class="badge gold">Gold medal · Infomatrix South America 2025</span>
+          </div>
+          <h3>ACPI: a crossing assistant for blind pedestrians</h3>
+          <p class="hook">Most crosswalks in Bogotá give no signal a blind person can trust. Knowing the light is red for cars isn't enough. You also need to know you're facing the right way.</p>
+          <dl>
+            <div><dt>Problem</dt><dd>Audible crossing signals are rare, and a "go" signal is dangerous if you're angled toward traffic. The user can't look at a screen, and the phone lives in a pocket.</dd></div>
+            <div><dt>Constraint</dt><dd>Low-cost hardware that can be bolted onto existing traffic lights, near-zero latency, and an app that keeps working with the phone locked.</dd></div>
+            <div><dt>What I built</dt><dd>An ESP32 on the light broadcasts its state <em>and the crosswalk's angle</em> over ESP-NOW. A wrist ESP32 relays it over BLE to an Android service that compares it with a filtered compass heading. The bracelet vibrates only when the light is safe <em>and</em> you're aligned.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">ESP32 · ESP-NOW · BLE · Kotlin/Java · Firebase · Telegram API</span>
+            <a href="https://github.com/Dilaansg/ACPI" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-meta"><span class="num">CASE 02</span><span>C++17 · Computer vision · Legacy hardware</span></div>
+          <h3>A vision app that runs on a 2011 PC</h3>
+          <p class="hook">A shop needed document scanning, cleanup and exact 1:1 printing, on the computers it already owns.</p>
+          <dl>
+            <div><dt>Constraint</dt><dd>Windows 7 on a 2nd-gen i5 with no AVX2, plus a backup laptop with no AVX at all. Modern vision and ML builds simply crash there.</dd></div>
+            <div><dt>What I built</dt><dd>A native C++17 / Qt 5.15 rewrite: homography and document enhancement written without OpenCV, a lazy-loaded ncnn detector, and CI that fails the build if a single AVX instruction or Windows 8+ import sneaks in.</dd></div>
+            <div><dt>Measured</dt><dd>22 MB portable build · A4 at 300 DPI enhanced in 305 ms · 30-page PDF export at 36 MiB peak RAM · detector IoU 0.93 with 0 false positives.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">C++17 · Qt 5.15 · ncnn · SQLite · CMake · GitHub Actions</span>
+            <span class="stack">Private repo · walkthrough on request</span>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-meta"><span class="num">CASE 03</span><span>Computer vision · Education</span></div>
+          <h3>GESTO: learn Colombian Sign Language with a webcam</h3>
+          <p class="hook">There are very few interactive ways to practice LSC, and the people who need them most often don't have fast internet or powerful machines.</p>
+          <dl>
+            <div><dt>Constraint</dt><dd>Real-time feedback on an ordinary laptop, fully offline, installable by someone who has never opened a terminal.</dd></div>
+            <div><dt>What I built</dt><dd>MediaPipe hand landmarks feed a lightweight Random Forest instead of a heavy deep model. Learning path, two games ("identify the sign" and "make the sign"), and a free translator mode, all shipped as one .exe.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">Python · MediaPipe · scikit-learn · OpenCV</span>
+            <a href="https://github.com/Dilaansg/Gesto" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-meta"><span class="num">CASE 04</span><span>NLP · Browser extension · Privacy</span></div>
+          <h3>Prompt Enhancer: better prompts, zero data leaving the browser</h3>
+          <p class="hook">People write vague prompts, then burn compute retrying them. Most "prompt helpers" fix this by sending your text to yet another server.</p>
+          <dl>
+            <div><dt>Constraint</dt><dd>Must run inside a Chrome extension, offline, on ChatGPT, Claude and Gemini, in 95+ languages.</dd></div>
+            <div><dt>What I built</dt><dd>A three-layer local pipeline on ONNX Runtime: semantic classification, adaptive follow-up questions, then a structured prompt. All of it runs in the browser, side by side with the original.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">TypeScript · Chrome MV3 · ONNX Runtime · embeddings</span>
+            <a href="https://github.com/Dilaansg/PromptEnhancer-IANDES" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <article class="case reveal">
+          <div class="case-meta"><span class="num">CASE 05</span><span>Search · Constraint solving</span></div>
+          <h3>Schedule Maker for Uniandes</h3>
+          <p class="hook">Every semester thousands of students hand-shuffle course sections in a spreadsheet, hoping nothing overlaps.</p>
+          <dl>
+            <div><dt>Constraint</dt><dd>Corequisites, elective groups ("pick N of M"), professors to avoid and free days. The combinations explode fast.</dd></div>
+            <div><dt>What I built</dt><dd>A generator that pulls the live course catalog and collapses sections with identical timetables into one node, which shrinks the search space dramatically. It then ranks full schedules by your own weights and exports a browsable calendar.</dd></div>
+          </dl>
+          <div class="case-foot">
+            <span class="stack">Python · public API · combinatorial search</span>
+            <a href="https://github.com/Dilaansg/Schedule-Maker-Uniandes" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Field work -->
+    <section id="field" class="art field reveal" data-accent="gold" aria-labelledby="field-title">
+      <div class="field-copy">
+        <p class="eyebrow">Field work</p>
+        <h2 id="field-title">Some of my best work <em>can't be shown.</em></h2>
+        <p>Alongside school, I work the way a forward-deployed engineer does. I sit with a business, learn how the work actually gets done (usually by hand, usually in spreadsheets), and ship the system they end up running on.</p>
+        <ul>
+          <li>Internal tools and CRMs built around real workflows, not templates</li>
+          <li>Document and data pipelines that replace hours of manual work</li>
+          <li>Software that fits the hardware and budget a business already has</li>
+        </ul>
+      </div>
+<pre class="redacted" aria-label="A redacted project record: client and details hidden under NDA."><span class="k">CLIENT  </span> <span class="bar">█████████████</span>
+<span class="k">ROLE    </span> embedded engineer
+<span class="k">PROBLEM </span> <span class="bar">██████</span> done by hand, <span class="bar">████</span>
+          times a week
+<span class="k">SHIPPED </span> <span class="bar">███</span> · <span class="bar">██████████</span> · <span class="bar">█████</span>
+<span class="k">STACK   </span> <span class="bar">████████</span> · <span class="bar">██████</span>
+<span class="k">STATUS  </span> private · under NDA
+
+<span class="k">// happy to talk about the how,</span>
+<span class="k">// just not the who.</span></pre>
+    </section>
+
+    <!-- Method -->
+    <section id="method" aria-labelledby="method-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">How I work</p>
+        <h2 id="method-title">Four habits, every project</h2>
+      </div>
+      <div class="method">
+        <div class="step reveal"><h3>Go where the problem lives</h3><p>Stand at the crosswalk. Sit at the shop counter. The real requirements are never in the first message.</p></div>
+        <div class="step reveal"><h3>Find the real constraint</h3><p>No AVX. No internet. No screen. Once the hard limit is named, the design usually falls out of it.</p></div>
+        <div class="step reveal"><h3>Ship the smallest thing that works</h3><p>ACPI started as a Micro:bit taped to a cane. Prototypes earn the right to become products.</p></div>
+        <div class="step reveal"><h3>Measure, then harden</h3><p>Benchmarks, budgets and CI checks, so "it works on my machine" becomes "it works on theirs."</p></div>
+      </div>
+    </section>
+
+    <!-- Toolbox -->
+    <section aria-labelledby="tools-title">
+      <div class="section-head reveal">
+        <p class="eyebrow">Toolbox</p>
+        <h2 id="tools-title">What I reach for</h2>
+      </div>
+      <div class="toolbox reveal">
+        <div class="toolbox-row"><h3>Languages</h3><p>Python · C++17 · Java · Kotlin · TypeScript</p></div>
+        <div class="toolbox-row"><h3>AI &amp; vision</h3><p>PyTorch · OpenCV · MediaPipe · ONNX Runtime · ncnn · scikit-learn</p></div>
+        <div class="toolbox-row"><h3>Hardware</h3><p>ESP32 · ESP-NOW · Bluetooth LE · Micro:bit</p></div>
+        <div class="toolbox-row"><h3>Apps &amp; platforms</h3><p>Qt · Android · Chrome extensions · Next.js · FastAPI · Firebase · SQLite</p></div>
+        <div class="toolbox-row"><h3>Engineering</h3><p>CMake · GitHub Actions · sanitizers (ASan/UBSan/TSan) · clang-tidy</p></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="contact reveal">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Got a hard one?</h2>
+          <p>I'm looking for internships, research and builder communities working on real-world problems. Tell me what's stuck.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="LINKEDIN_URL" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.84v1.54h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75Z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn btn-outline" href="https://github.com/Dilaansg" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.21-3.37-1.21-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.6.69.49A10.24 10.24 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Bogotá, Colombia</span>
+    <span>Hand-built: no framework, no template. The knot is ~200 lines of JavaScript.</span>
+  </footer>
+
+  <script src="assets/knot.js" defer></script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
